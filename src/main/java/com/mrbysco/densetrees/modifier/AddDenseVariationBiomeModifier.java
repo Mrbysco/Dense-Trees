@@ -5,6 +5,7 @@ import com.mrbysco.densetrees.config.DenseConfig;
 import com.mrbysco.densetrees.registry.DenseModifiers;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
@@ -17,7 +18,7 @@ import java.util.List;
 public record AddDenseVariationBiomeModifier(HolderSet<Biome> biomes, Holder<PlacedFeature> original,
                                              Holder<PlacedFeature> dense) implements BiomeModifier {
 	@Override
-	public void modify(Holder<Biome> biome, Phase phase, ModifiableBiomeInfo.BiomeInfo.Builder builder) {
+	public void modify(RegistryAccess registries, Holder<Biome> biome, Phase phase, ModifiableBiomeInfo.BiomeInfo.Builder builder) {
 		if (phase == Phase.ADD && this.biomes.contains(biome)) {
 			if (DenseConfig.COMMON.disableWorldgen.get())
 				return;

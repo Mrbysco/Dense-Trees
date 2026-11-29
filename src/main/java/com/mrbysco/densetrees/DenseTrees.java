@@ -27,7 +27,7 @@ public class DenseTrees {
 	public static final String MOD_ID = "densetrees";
 
 	public DenseTrees(IEventBus eventBus, Dist dist, ModContainer container) {
-		container.registerConfig(ModConfig.Type.COMMON, DenseConfig.commonSpec);
+		container.registerConfig(ModConfig.Type.LOCAL, DenseConfig.commonSpec);
 		eventBus.register(DenseConfig.class);
 
 		eventBus.addListener(this::registerCreativeTab);

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "densetrees:logs_from_dense_jungle_log"
+        "recipes": "densetrees:logs_from_dense_jungle_log"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:random_selector",
+  "default": "densetrees:dense_oak_checked",
+  "features": [
+    {
+      "chance": 0.1,
+      "feature": "densetrees:dense_fancy_oak_checked"
+    }
+  ]
+}

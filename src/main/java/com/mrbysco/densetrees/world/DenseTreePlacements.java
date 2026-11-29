@@ -11,7 +11,7 @@ import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter;
 import net.minecraft.world.level.levelgen.placement.EnvironmentScanPlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
@@ -20,9 +20,6 @@ import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import java.util.List;
 
 public class DenseTreePlacements {
-	public static final BlockPredicate SNOW_TREE_PREDICATE = BlockPredicate.matchesBlocks(Direction.DOWN.getUnitVec3i(), Blocks.SNOW_BLOCK, Blocks.POWDER_SNOW);
-	public static final List<PlacementModifier> SNOW_TREE_FILTER_DECORATOR = List.of(EnvironmentScanPlacement.scanningFor(Direction.UP, BlockPredicate.not(BlockPredicate.matchesBlocks(Blocks.POWDER_SNOW)), 8), BlockPredicateFilter.forPredicate(SNOW_TREE_PREDICATE));
-
 	public static final ResourceKey<PlacedFeature> DENSE_OAK_CHECKED = createPlacementKey("dense_oak_checked");
 	public static final ResourceKey<PlacedFeature> DENSE_DARK_OAK_CHECKED = createPlacementKey("dense_dark_oak_checked");
 	public static final ResourceKey<PlacedFeature> DENSE_PALE_OAK_CHECKED = createPlacementKey("dense_pale_oak_checked");
@@ -68,7 +65,7 @@ public class DenseTreePlacements {
 	}
 
 	public static void bootstrap(BootstrapContext<PlacedFeature> context) {
-		HolderGetter<ConfiguredFeature<?, ?>> configuredGetter = context.lookup(Registries.CONFIGURED_FEATURE);
+		HolderGetter<Feature> configuredGetter = context.lookup(Registries.FEATURE);
 
 		PlacementUtils.register(context, DENSE_OAK_CHECKED, configuredGetter.getOrThrow(DenseTreeFeatures.DENSE_OAK), PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING));
 		PlacementUtils.register(context, DENSE_DARK_OAK_CHECKED, configuredGetter.getOrThrow(DenseTreeFeatures.DENSE_DARK_OAK), PlacementUtils.filteredByBlockSurvival(Blocks.DARK_OAK_SAPLING));
@@ -76,8 +73,15 @@ public class DenseTreePlacements {
 		PlacementUtils.register(context, DENSE_ACACIA_CHECKED, configuredGetter.getOrThrow(DenseTreeFeatures.DENSE_ACACIA), PlacementUtils.filteredByBlockSurvival(Blocks.ACACIA_SAPLING));
 		PlacementUtils.register(context, DENSE_SPRUCE_CHECKED, configuredGetter.getOrThrow(DenseTreeFeatures.DENSE_SPRUCE), PlacementUtils.filteredByBlockSurvival(Blocks.SPRUCE_SAPLING));
 		PlacementUtils.register(context, DENSE_MANGROVE_CHECKED, configuredGetter.getOrThrow(DenseTreeFeatures.DENSE_MANGROVE), PlacementUtils.filteredByBlockSurvival(Blocks.MANGROVE_PROPAGULE));
-		PlacementUtils.register(context, DENSE_PINE_ON_SNOW, configuredGetter.getOrThrow(DenseTreeFeatures.DENSE_PINE), SNOW_TREE_FILTER_DECORATOR);
-		PlacementUtils.register(context, DENSE_SPRUCE_ON_SNOW, configuredGetter.getOrThrow(DenseTreeFeatures.DENSE_SPRUCE), SNOW_TREE_FILTER_DECORATOR);
+
+		BlockPredicate snowTreePredicate = BlockPredicate.matchesBlocks(Direction.DOWN, Blocks.SNOW_BLOCK, Blocks.POWDER_SNOW);
+		List<PlacementModifier> snowTreeFilterDecorator = List.of(
+				EnvironmentScanPlacement.scanningFor(Direction.UP, BlockPredicate.not(BlockPredicate.matchesBlocks(Blocks.POWDER_SNOW)), 8),
+				BlockPredicateFilter.forPredicate(snowTreePredicate)
+		);
+		PlacementUtils.register(context, DENSE_PINE_ON_SNOW, configuredGetter.getOrThrow(DenseTreeFeatures.DENSE_PINE), snowTreeFilterDecorator);
+		PlacementUtils.register(context, DENSE_SPRUCE_ON_SNOW, configuredGetter.getOrThrow(DenseTreeFeatures.DENSE_SPRUCE), snowTreeFilterDecorator);
+
 		PlacementUtils.register(context, DENSE_PINE_CHECKED, configuredGetter.getOrThrow(DenseTreeFeatures.DENSE_PINE), PlacementUtils.filteredByBlockSurvival(Blocks.SPRUCE_SAPLING));
 		PlacementUtils.register(context, DENSE_JUNGLE_TREE_CHECKED, configuredGetter.getOrThrow(DenseTreeFeatures.DENSE_JUNGLE_TREE), PlacementUtils.filteredByBlockSurvival(Blocks.JUNGLE_SAPLING));
 		PlacementUtils.register(context, DENSE_FANCY_OAK_CHECKED, configuredGetter.getOrThrow(DenseTreeFeatures.DENSE_FANCY_OAK), PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING));
@@ -91,7 +95,7 @@ public class DenseTreePlacements {
 		PlacementUtils.register(context, DENSE_OAK_BEES_0002_LEAF_LITTER, configuredGetter.getOrThrow(DenseTreeFeatures.DENSE_OAK_BEES_0002_LEAF_LITTER), PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING));
 		PlacementUtils.register(context, DENSE_OAK_BEES_002, configuredGetter.getOrThrow(DenseTreeFeatures.DENSE_OAK_BEES_002), PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING));
 		PlacementUtils.register(context, DENSE_BIRCH_BEES_0002_PLACED, configuredGetter.getOrThrow(DenseTreeFeatures.DENSE_BIRCH_BEES_0002), PlacementUtils.filteredByBlockSurvival(Blocks.BIRCH_SAPLING));
-		Holder<ConfiguredFeature<?, ?>> birchBees0002LeafLitter = configuredGetter.getOrThrow(TreeFeatures.BIRCH_BEES_0002_LEAF_LITTER);
+		Holder<Feature> birchBees0002LeafLitter = configuredGetter.getOrThrow(TreeFeatures.BIRCH_BEES_0002_LEAF_LITTER);
 		PlacementUtils.register(context, DENSE_BIRCH_BEES_0002_LEAF_LITTER, birchBees0002LeafLitter, PlacementUtils.filteredByBlockSurvival(Blocks.BIRCH_SAPLING));
 		PlacementUtils.register(context, DENSE_BIRCH_BEES_002, configuredGetter.getOrThrow(DenseTreeFeatures.DENSE_BIRCH_BEES_002), PlacementUtils.filteredByBlockSurvival(Blocks.BIRCH_SAPLING));
 		PlacementUtils.register(context, DENSE_FANCY_OAK_BEES_0002_LEAF_LITTER, configuredGetter.getOrThrow(DenseTreeFeatures.DENSE_FANCY_OAK_BEES_0002_LEAF_LITTER), PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING));

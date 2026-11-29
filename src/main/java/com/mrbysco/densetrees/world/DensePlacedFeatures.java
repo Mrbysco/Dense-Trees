@@ -2,7 +2,6 @@ package com.mrbysco.densetrees.world;
 
 import com.google.common.collect.ImmutableList;
 import com.mrbysco.densetrees.DenseTrees;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -11,7 +10,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.placement.BiomeFilter;
 import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter;
 import net.minecraft.world.level.levelgen.placement.CountOnEveryLayerPlacement;
@@ -59,34 +58,34 @@ public class DensePlacedFeatures {
 	}
 
 	public static void bootstrap(BootstrapContext<PlacedFeature> context) {
-		HolderGetter<ConfiguredFeature<?, ?>> configuredGetter = context.lookup(Registries.CONFIGURED_FEATURE);
+		HolderGetter<Feature> configuredFeatures = context.lookup(Registries.FEATURE);
 
-		PlacementUtils.register(context, DENSE_DARK_FOREST_VEGETATION, configuredGetter.getOrThrow(DenseVegetationFeatures.DENSE_DARK_FOREST_VEGETATION), CountPlacement.of(16), InSquarePlacement.spread(), TREE_THRESHOLD, PlacementUtils.HEIGHTMAP_OCEAN_FLOOR, RarityFilter.onAverageOnceEvery(10), BiomeFilter.biome());
-		PlacementUtils.register(context, DENSE_PALE_GARDEN_VEGETATION, configuredGetter.getOrThrow(DenseVegetationFeatures.DENSE_PALE_GARDEN_VEGETATION), CountPlacement.of(16), InSquarePlacement.spread(), TREE_THRESHOLD, PlacementUtils.HEIGHTMAP_OCEAN_FLOOR, BiomeFilter.biome());
-		PlacementUtils.register(context, DENSE_TREES_PLAINS, configuredGetter.getOrThrow(DenseVegetationFeatures.DENSE_TREES_PLAINS), PlacementUtils.countExtra(0, 0.05F, 1), InSquarePlacement.spread(), TREE_THRESHOLD, PlacementUtils.HEIGHTMAP_OCEAN_FLOOR, RarityFilter.onAverageOnceEvery(10), BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(Blocks.OAK_SAPLING.defaultBlockState(), BlockPos.ZERO)), BiomeFilter.biome());
-		PlacementUtils.register(context, DENSE_TREES_FLOWER_FOREST, configuredGetter.getOrThrow(DenseVegetationFeatures.DENSE_TREES_FLOWER_FOREST), denseTreePlacement(PlacementUtils.countExtra(6, 0.1F, 1)));
-		PlacementUtils.register(context, DENSE_TREES_MEADOW, configuredGetter.getOrThrow(DenseVegetationFeatures.DENSE_MEADOW_TREES), denseTreePlacement(RarityFilter.onAverageOnceEvery(100)));
-		PlacementUtils.register(context, DENSE_TREES_TAIGA, configuredGetter.getOrThrow(DenseVegetationFeatures.DENSE_TREES_TAIGA), denseTreePlacement(PlacementUtils.countExtra(10, 0.1F, 1)));
-		PlacementUtils.register(context, DENSE_TREES_GROVE, configuredGetter.getOrThrow(DenseVegetationFeatures.DENSE_TREES_GROVE), denseTreePlacement(PlacementUtils.countExtra(10, 0.1F, 1)));
-		PlacementUtils.register(context, DENSE_TREES_BADLANDS, configuredGetter.getOrThrow(DenseTreeFeatures.DENSE_OAK), denseTreePlacement(PlacementUtils.countExtra(5, 0.1F, 1), Blocks.OAK_SAPLING));
-		PlacementUtils.register(context, DENSE_TREES_SNOWY, configuredGetter.getOrThrow(DenseTreeFeatures.DENSE_SPRUCE), denseTreePlacement(PlacementUtils.countExtra(0, 0.1F, 1), Blocks.SPRUCE_SAPLING));
-		PlacementUtils.register(context, DENSE_TREES_SWAMP, configuredGetter.getOrThrow(DenseTreeFeatures.DENSE_SWAMP_OAK), PlacementUtils.countExtra(2, 0.1F, 1), InSquarePlacement.spread(), SurfaceWaterDepthFilter.forMaxDepth(2), PlacementUtils.HEIGHTMAP_OCEAN_FLOOR, RarityFilter.onAverageOnceEvery(10), BiomeFilter.biome(), BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(Blocks.OAK_SAPLING.defaultBlockState(), BlockPos.ZERO)));
-		PlacementUtils.register(context, DENSE_TREES_WINDSWEPT_SAVANNA, configuredGetter.getOrThrow(DenseVegetationFeatures.DENSE_TREES_SAVANNA), denseTreePlacement(PlacementUtils.countExtra(2, 0.1F, 1)));
-		PlacementUtils.register(context, DENSE_TREES_SAVANNA, configuredGetter.getOrThrow(DenseVegetationFeatures.DENSE_TREES_SAVANNA), denseTreePlacement(PlacementUtils.countExtra(1, 0.1F, 1)));
-		PlacementUtils.register(context, DENSE_BIRCH_TALL, configuredGetter.getOrThrow(DenseVegetationFeatures.DENSE_BIRCH_TALL), denseTreePlacement(PlacementUtils.countExtra(10, 0.1F, 1)));
-		PlacementUtils.register(context, DENSE_TREES_BIRCH, configuredGetter.getOrThrow(DenseTreeFeatures.DENSE_BIRCH_BEES_0002), denseTreePlacement(PlacementUtils.countExtra(10, 0.1F, 1), Blocks.BIRCH_SAPLING));
-		PlacementUtils.register(context, DENSE_TREES_WINDSWEPT_FOREST, configuredGetter.getOrThrow(DenseVegetationFeatures.DENSE_TREES_WINDSWEPT_HILLS), denseTreePlacement(PlacementUtils.countExtra(3, 0.1F, 1)));
-		PlacementUtils.register(context, DENSE_TREES_WINDSWEPT_HILLS, configuredGetter.getOrThrow(DenseVegetationFeatures.DENSE_TREES_WINDSWEPT_HILLS), denseTreePlacement(PlacementUtils.countExtra(0, 0.1F, 1)));
-		PlacementUtils.register(context, DENSE_TREES_WATER, configuredGetter.getOrThrow(DenseVegetationFeatures.DENSE_TREES_WATER), denseTreePlacement(PlacementUtils.countExtra(0, 0.1F, 1)));
-		PlacementUtils.register(context, DENSE_TREES_BIRCH_AND_OAK_LEAF_LITTER, configuredGetter.getOrThrow(DenseVegetationFeatures.DENSE_TREES_BIRCH_AND_OAK_LEAF_LITTER), denseTreePlacement(PlacementUtils.countExtra(10, 0.1F, 1)));
-		PlacementUtils.register(context, DENSE_TREES_SPARSE_JUNGLE, configuredGetter.getOrThrow(DenseVegetationFeatures.DENSE_TREES_SPARSE_JUNGLE), denseTreePlacement(PlacementUtils.countExtra(2, 0.1F, 1)));
-		PlacementUtils.register(context, DENSE_TREES_OLD_GROWTH_SPRUCE_TAIGA, configuredGetter.getOrThrow(DenseVegetationFeatures.DENSE_TREES_OLD_GROWTH_SPRUCE_TAIGA), denseTreePlacement(PlacementUtils.countExtra(10, 0.1F, 1)));
-		PlacementUtils.register(context, DENSE_TREES_OLD_GROWTH_PINE_TAIGA, configuredGetter.getOrThrow(DenseVegetationFeatures.DENSE_TREES_OLD_GROWTH_PINE_TAIGA), denseTreePlacement(PlacementUtils.countExtra(10, 0.1F, 1)));
-		PlacementUtils.register(context, DENSE_TREES_JUNGLE, configuredGetter.getOrThrow(DenseVegetationFeatures.DENSE_TREES_JUNGLE), denseTreePlacement(PlacementUtils.countExtra(50, 0.1F, 1)));
-		PlacementUtils.register(context, DENSE_TREES_MANGROVE, configuredGetter.getOrThrow(DenseVegetationFeatures.DENSE_MANGROVE_VEGETATION), CountPlacement.of(25), InSquarePlacement.spread(), SurfaceWaterDepthFilter.forMaxDepth(5), PlacementUtils.HEIGHTMAP_OCEAN_FLOOR, RarityFilter.onAverageOnceEvery(10), BiomeFilter.biome(), BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(Blocks.MANGROVE_PROPAGULE.defaultBlockState(), BlockPos.ZERO)));
-		PlacementUtils.register(context, DENSE_TREES_CHERRY, configuredGetter.getOrThrow(DenseTreeFeatures.DENSE_CHERRY_BEES_005), denseTreePlacement(PlacementUtils.countExtra(10, 0.1F, 1), Blocks.CHERRY_SAPLING));
-		PlacementUtils.register(context, DENSE_CRIMSON_FUNGI, configuredGetter.getOrThrow(DenseTreeFeatures.DENSE_CRIMSON_FUNGUS), CountOnEveryLayerPlacement.of(8), BiomeFilter.biome(), RarityFilter.onAverageOnceEvery(5));
-		PlacementUtils.register(context, DENSE_WARPED_FUNGI, configuredGetter.getOrThrow(DenseTreeFeatures.DENSE_WARPED_FUNGUS), CountOnEveryLayerPlacement.of(8), BiomeFilter.biome(), RarityFilter.onAverageOnceEvery(5));
+		PlacementUtils.register(context, DENSE_DARK_FOREST_VEGETATION, configuredFeatures.getOrThrow(DenseVegetationFeatures.DENSE_DARK_FOREST_VEGETATION), CountPlacement.of(16), InSquarePlacement.spread(), TREE_THRESHOLD, PlacementUtils.HEIGHTMAP_OCEAN_FLOOR, RarityFilter.onAverageOnceEvery(10), BiomeFilter.biome());
+		PlacementUtils.register(context, DENSE_PALE_GARDEN_VEGETATION, configuredFeatures.getOrThrow(DenseVegetationFeatures.DENSE_PALE_GARDEN_VEGETATION), CountPlacement.of(16), InSquarePlacement.spread(), TREE_THRESHOLD, PlacementUtils.HEIGHTMAP_OCEAN_FLOOR, BiomeFilter.biome());
+		PlacementUtils.register(context, DENSE_TREES_PLAINS, configuredFeatures.getOrThrow(DenseVegetationFeatures.DENSE_TREES_PLAINS), PlacementUtils.countExtra(0, 0.05F, 1), InSquarePlacement.spread(), TREE_THRESHOLD, PlacementUtils.HEIGHTMAP_OCEAN_FLOOR, RarityFilter.onAverageOnceEvery(10), BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(Blocks.OAK_SAPLING)), BiomeFilter.biome());
+		PlacementUtils.register(context, DENSE_TREES_FLOWER_FOREST, configuredFeatures.getOrThrow(DenseVegetationFeatures.DENSE_TREES_FLOWER_FOREST), denseTreePlacement(PlacementUtils.countExtra(6, 0.1F, 1)));
+		PlacementUtils.register(context, DENSE_TREES_MEADOW, configuredFeatures.getOrThrow(DenseVegetationFeatures.DENSE_MEADOW_TREES), denseTreePlacement(RarityFilter.onAverageOnceEvery(100)));
+		PlacementUtils.register(context, DENSE_TREES_TAIGA, configuredFeatures.getOrThrow(DenseVegetationFeatures.DENSE_TREES_TAIGA), denseTreePlacement(PlacementUtils.countExtra(10, 0.1F, 1)));
+		PlacementUtils.register(context, DENSE_TREES_GROVE, configuredFeatures.getOrThrow(DenseVegetationFeatures.DENSE_TREES_GROVE), denseTreePlacement(PlacementUtils.countExtra(10, 0.1F, 1)));
+		PlacementUtils.register(context, DENSE_TREES_BADLANDS, configuredFeatures.getOrThrow(DenseTreeFeatures.DENSE_OAK), denseTreePlacement(PlacementUtils.countExtra(5, 0.1F, 1), Blocks.OAK_SAPLING));
+		PlacementUtils.register(context, DENSE_TREES_SNOWY, configuredFeatures.getOrThrow(DenseTreeFeatures.DENSE_SPRUCE), denseTreePlacement(PlacementUtils.countExtra(0, 0.1F, 1), Blocks.SPRUCE_SAPLING));
+		PlacementUtils.register(context, DENSE_TREES_SWAMP, configuredFeatures.getOrThrow(DenseTreeFeatures.DENSE_SWAMP_OAK), PlacementUtils.countExtra(2, 0.1F, 1), InSquarePlacement.spread(), SurfaceWaterDepthFilter.forMaxDepth(2), PlacementUtils.HEIGHTMAP_OCEAN_FLOOR, RarityFilter.onAverageOnceEvery(10), BiomeFilter.biome(), BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(Blocks.OAK_SAPLING)));
+		PlacementUtils.register(context, DENSE_TREES_WINDSWEPT_SAVANNA, configuredFeatures.getOrThrow(DenseVegetationFeatures.DENSE_TREES_SAVANNA), denseTreePlacement(PlacementUtils.countExtra(2, 0.1F, 1)));
+		PlacementUtils.register(context, DENSE_TREES_SAVANNA, configuredFeatures.getOrThrow(DenseVegetationFeatures.DENSE_TREES_SAVANNA), denseTreePlacement(PlacementUtils.countExtra(1, 0.1F, 1)));
+		PlacementUtils.register(context, DENSE_BIRCH_TALL, configuredFeatures.getOrThrow(DenseVegetationFeatures.DENSE_BIRCH_TALL), denseTreePlacement(PlacementUtils.countExtra(10, 0.1F, 1)));
+		PlacementUtils.register(context, DENSE_TREES_BIRCH, configuredFeatures.getOrThrow(DenseTreeFeatures.DENSE_BIRCH_BEES_0002), denseTreePlacement(PlacementUtils.countExtra(10, 0.1F, 1), Blocks.BIRCH_SAPLING));
+		PlacementUtils.register(context, DENSE_TREES_WINDSWEPT_FOREST, configuredFeatures.getOrThrow(DenseVegetationFeatures.DENSE_TREES_WINDSWEPT_HILLS), denseTreePlacement(PlacementUtils.countExtra(3, 0.1F, 1)));
+		PlacementUtils.register(context, DENSE_TREES_WINDSWEPT_HILLS, configuredFeatures.getOrThrow(DenseVegetationFeatures.DENSE_TREES_WINDSWEPT_HILLS), denseTreePlacement(PlacementUtils.countExtra(0, 0.1F, 1)));
+		PlacementUtils.register(context, DENSE_TREES_WATER, configuredFeatures.getOrThrow(DenseVegetationFeatures.DENSE_TREES_WATER), denseTreePlacement(PlacementUtils.countExtra(0, 0.1F, 1)));
+		PlacementUtils.register(context, DENSE_TREES_BIRCH_AND_OAK_LEAF_LITTER, configuredFeatures.getOrThrow(DenseVegetationFeatures.DENSE_TREES_BIRCH_AND_OAK_LEAF_LITTER), denseTreePlacement(PlacementUtils.countExtra(10, 0.1F, 1)));
+		PlacementUtils.register(context, DENSE_TREES_SPARSE_JUNGLE, configuredFeatures.getOrThrow(DenseVegetationFeatures.DENSE_TREES_SPARSE_JUNGLE), denseTreePlacement(PlacementUtils.countExtra(2, 0.1F, 1)));
+		PlacementUtils.register(context, DENSE_TREES_OLD_GROWTH_SPRUCE_TAIGA, configuredFeatures.getOrThrow(DenseVegetationFeatures.DENSE_TREES_OLD_GROWTH_SPRUCE_TAIGA), denseTreePlacement(PlacementUtils.countExtra(10, 0.1F, 1)));
+		PlacementUtils.register(context, DENSE_TREES_OLD_GROWTH_PINE_TAIGA, configuredFeatures.getOrThrow(DenseVegetationFeatures.DENSE_TREES_OLD_GROWTH_PINE_TAIGA), denseTreePlacement(PlacementUtils.countExtra(10, 0.1F, 1)));
+		PlacementUtils.register(context, DENSE_TREES_JUNGLE, configuredFeatures.getOrThrow(DenseVegetationFeatures.DENSE_TREES_JUNGLE), denseTreePlacement(PlacementUtils.countExtra(50, 0.1F, 1)));
+		PlacementUtils.register(context, DENSE_TREES_MANGROVE, configuredFeatures.getOrThrow(DenseVegetationFeatures.DENSE_MANGROVE_VEGETATION), CountPlacement.of(25), InSquarePlacement.spread(), SurfaceWaterDepthFilter.forMaxDepth(5), PlacementUtils.HEIGHTMAP_OCEAN_FLOOR, RarityFilter.onAverageOnceEvery(10), BiomeFilter.biome(), BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(Blocks.MANGROVE_PROPAGULE)));
+		PlacementUtils.register(context, DENSE_TREES_CHERRY, configuredFeatures.getOrThrow(DenseTreeFeatures.DENSE_CHERRY_BEES_005), denseTreePlacement(PlacementUtils.countExtra(10, 0.1F, 1), Blocks.CHERRY_SAPLING));
+		PlacementUtils.register(context, DENSE_CRIMSON_FUNGI, configuredFeatures.getOrThrow(DenseTreeFeatures.DENSE_CRIMSON_FUNGUS), CountOnEveryLayerPlacement.of(8), BiomeFilter.biome(), RarityFilter.onAverageOnceEvery(5));
+		PlacementUtils.register(context, DENSE_WARPED_FUNGI, configuredFeatures.getOrThrow(DenseTreeFeatures.DENSE_WARPED_FUNGUS), CountOnEveryLayerPlacement.of(8), BiomeFilter.biome(), RarityFilter.onAverageOnceEvery(5));
 	}
 
 	private static ImmutableList.Builder<PlacementModifier> denseTreePlacementBase(PlacementModifier placementModifier) {
@@ -105,6 +104,6 @@ public class DensePlacedFeatures {
 
 	public static List<PlacementModifier> denseTreePlacement(PlacementModifier placementModifier, Block sapling) {
 		return denseTreePlacementBase(placementModifier)
-				.add(BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(sapling.defaultBlockState(), BlockPos.ZERO))).build();
+				.add(BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(sapling))).build();
 	}
 }

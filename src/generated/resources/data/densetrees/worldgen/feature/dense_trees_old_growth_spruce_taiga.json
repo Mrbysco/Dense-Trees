@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:random_selector",
+  "default": "densetrees:dense_spruce_checked",
+  "features": [
+    {
+      "chance": 0.33333334,
+      "feature": "densetrees:dense_mega_spruce_checked"
+    },
+    {
+      "chance": 0.33333334,
+      "feature": "densetrees:dense_pine_checked"
+    }
+  ]
+}

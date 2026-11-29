@@ -17,21 +17,21 @@ public class DenseBlockTagProvider extends BlockTagsProvider {
 
 	@Override
 	public void addTags(HolderLookup.Provider lookupProvider) {
-		this.tag(BlockItemTags.OAK_LOGS.block()).add(DenseRegistry.DENSE_OAK_LOG.getKey());
-		this.tag(BlockItemTags.SPRUCE_LOGS.block()).add(DenseRegistry.DENSE_SPRUCE_LOG.getKey());
-		this.tag(BlockItemTags.BIRCH_LOGS.block()).add(DenseRegistry.DENSE_BIRCH_LOG.getKey());
-		this.tag(BlockTags.JUNGLE_LOGS).add(DenseRegistry.DENSE_JUNGLE_LOG.getKey());
-		this.tag(BlockItemTags.ACACIA_LOGS.block()).add(DenseRegistry.DENSE_ACACIA_LOG.getKey());
-		this.tag(BlockItemTags.DARK_OAK_LOGS.block()).add(DenseRegistry.DENSE_DARK_OAK_LOG.getKey());
-		this.tag(BlockItemTags.MANGROVE_LOGS.block()).add(DenseRegistry.DENSE_MANGROVE_LOG.getKey());
-		this.tag(BlockItemTags.CHERRY_LOGS.block()).add(DenseRegistry.DENSE_CHERRY_LOG.getKey());
-		this.tag(BlockItemTags.PALE_OAK_LOGS.block()).add(DenseRegistry.DENSE_PALE_OAK_LOG.getKey());
-		this.tag(BlockItemTags.CRIMSON_STEMS.block()).add(DenseRegistry.DENSE_CRIMSON_STEM.getKey());
-		this.tag(BlockItemTags.WARPED_STEMS.block()).add(DenseRegistry.DENSE_WARPED_STEM.getKey());
-		this.tag(BlockTags.MINEABLE_WITH_AXE).add(DenseRegistry.DENSE_OAK_LOG.getKey(), DenseRegistry.DENSE_SPRUCE_LOG.getKey(),
-				DenseRegistry.DENSE_BIRCH_LOG.getKey(), DenseRegistry.DENSE_JUNGLE_LOG.getKey(),
-				DenseRegistry.DENSE_ACACIA_LOG.getKey(), DenseRegistry.DENSE_DARK_OAK_LOG.getKey(),
-				DenseRegistry.DENSE_MANGROVE_LOG.getKey(), DenseRegistry.DENSE_CHERRY_LOG.getKey(),
-				DenseRegistry.DENSE_PALE_OAK_LOG.getKey());
+		this.tag(BlockItemTags.OAK_LOGS.block()).add(DenseRegistry.DENSE_OAK_LOG.key());
+		this.tag(BlockItemTags.SPRUCE_LOGS.block()).add(DenseRegistry.DENSE_SPRUCE_LOG.key());
+		this.tag(BlockItemTags.BIRCH_LOGS.block()).add(DenseRegistry.DENSE_BIRCH_LOG.key());
+		this.tag(BlockTags.JUNGLE_LOGS).add(DenseRegistry.DENSE_JUNGLE_LOG.key());
+		this.tag(BlockItemTags.ACACIA_LOGS.block()).add(DenseRegistry.DENSE_ACACIA_LOG.key());
+		this.tag(BlockItemTags.DARK_OAK_LOGS.block()).add(DenseRegistry.DENSE_DARK_OAK_LOG.key());
+		this.tag(BlockItemTags.MANGROVE_LOGS.block()).add(DenseRegistry.DENSE_MANGROVE_LOG.key());
+		this.tag(BlockItemTags.CHERRY_LOGS.block()).add(DenseRegistry.DENSE_CHERRY_LOG.key());
+		this.tag(BlockItemTags.PALE_OAK_LOGS.block()).add(DenseRegistry.DENSE_PALE_OAK_LOG.key());
+		this.tag(BlockItemTags.CRIMSON_STEMS.block()).add(DenseRegistry.DENSE_CRIMSON_STEM.key());
+		this.tag(BlockItemTags.WARPED_STEMS.block()).add(DenseRegistry.DENSE_WARPED_STEM.key());
+		this.tag(BlockTags.MINEABLE_WITH_AXE).add(DenseRegistry.DENSE_OAK_LOG.key(), DenseRegistry.DENSE_SPRUCE_LOG.key(),
+				DenseRegistry.DENSE_BIRCH_LOG.key(), DenseRegistry.DENSE_JUNGLE_LOG.key(),
+				DenseRegistry.DENSE_ACACIA_LOG.key(), DenseRegistry.DENSE_DARK_OAK_LOG.key(),
+				DenseRegistry.DENSE_MANGROVE_LOG.key(), DenseRegistry.DENSE_CHERRY_LOG.key(),
+				DenseRegistry.DENSE_PALE_OAK_LOG.key());
 	}
 }

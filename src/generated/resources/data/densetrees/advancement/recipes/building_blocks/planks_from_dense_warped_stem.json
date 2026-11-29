@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "densetrees:planks_from_dense_warped_stem"
+        "recipes": "densetrees:planks_from_dense_warped_stem"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

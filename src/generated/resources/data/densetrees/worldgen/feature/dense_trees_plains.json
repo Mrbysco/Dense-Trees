@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:random_selector",
+  "default": {
+    "feature": "densetrees:dense_oak_bees_005",
+    "placement": []
+  },
+  "features": [
+    {
+      "chance": 0.33333334,
+      "feature": {
+        "feature": "densetrees:dense_fancy_oak_bees_005",
+        "placement": []
+      }
+    }
+  ]
+}

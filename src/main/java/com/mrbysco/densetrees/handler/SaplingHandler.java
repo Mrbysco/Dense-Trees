@@ -6,7 +6,7 @@ import net.minecraft.data.worldgen.features.TreeFeatures;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.level.BlockGrowFeatureEvent;
 
@@ -15,23 +15,23 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 public class SaplingHandler {
-	private static final Map<Identifier, Supplier<ResourceKey<ConfiguredFeature<?, ?>>>> changeFeatureMap = populateMap();
+	private static final Map<Identifier, Supplier<ResourceKey<Feature>>> changeFeatureMap = populateMap();
 
 	@SubscribeEvent
 	public void saplingGrowEvent(BlockGrowFeatureEvent event) {
 		LevelAccessor levelAccessor = event.getLevel();
 		if (DenseConfig.COMMON.enableSaplingToDenseTree.get() && levelAccessor.getRandom().nextDouble() <= DenseConfig.COMMON.saplingToDenseTreeChance.get() && event.getFeature() != null) {
-			ResourceKey<? extends ConfiguredFeature<?, ?>> unwrappedKey = event.getFeature().unwrapKey().orElse(null);
+			ResourceKey<Feature> unwrappedKey = event.getFeature().unwrapKey().orElse(null);
 			if (unwrappedKey != null && changeFeatureMap.containsKey(unwrappedKey.identifier())) {
-				ResourceKey<ConfiguredFeature<?, ?>> denseConfiguredFeature = changeFeatureMap.getOrDefault(unwrappedKey.identifier(), () -> null).get();
+				ResourceKey<Feature> denseConfiguredFeature = changeFeatureMap.getOrDefault(unwrappedKey.identifier(), () -> null).get();
 				if (denseConfiguredFeature != null)
 					event.setFeature(denseConfiguredFeature);
 			}
 		}
 	}
 
-	private static Map<Identifier, Supplier<ResourceKey<ConfiguredFeature<?, ?>>>> populateMap() {
-		Map<Identifier, Supplier<ResourceKey<ConfiguredFeature<?, ?>>>> map = new HashMap<>();
+	private static Map<Identifier, Supplier<ResourceKey<Feature>>> populateMap() {
+		Map<Identifier, Supplier<ResourceKey<Feature>>> map = new HashMap<>();
 		map.put(TreeFeatures.OAK.identifier(), () -> DenseTreeFeatures.DENSE_OAK);
 		map.put(TreeFeatures.DARK_OAK.identifier(), () -> DenseTreeFeatures.DENSE_DARK_OAK);
 		map.put(TreeFeatures.BIRCH.identifier(), () -> DenseTreeFeatures.DENSE_BIRCH);
