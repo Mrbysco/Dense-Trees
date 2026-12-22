@@ -1,1 +1,1 @@
-* Fix Pale Oak saplings potentially turning into Dense Dark Oak instead of Dense Pale Oak
+* Update to 26.4.1
