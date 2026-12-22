@@ -1,1 +1,1 @@
-* Port to 26.3
+* Fix Pale Oak saplings potentially turning into Dense Dark Oak instead of Dense Pale Oak
