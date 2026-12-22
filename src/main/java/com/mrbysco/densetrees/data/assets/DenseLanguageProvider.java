@@ -1,6 +1,5 @@
 package com.mrbysco.densetrees.data.assets;
 
-import com.mrbysco.densetrees.DenseTrees;
 import com.mrbysco.densetrees.registry.DenseRegistry;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.LanguageProvider;
@@ -8,7 +7,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class DenseLanguageProvider extends LanguageProvider {
 	public DenseLanguageProvider(PackOutput packOutput) {
-		super(packOutput, DenseTrees.MOD_ID, "en_us");
+		super(packOutput, "en_us");
 	}
 
 	@Override

@@ -1,6 +1,5 @@
 package com.mrbysco.densetrees.data.data;
 
-import com.mrbysco.densetrees.DenseTrees;
 import com.mrbysco.densetrees.registry.DenseRegistry;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -12,7 +11,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class DenseBlockTagProvider extends BlockTagsProvider {
 	public DenseBlockTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-		super(output, lookupProvider, DenseTrees.MOD_ID);
+		super(output, lookupProvider);
 	}
 
 	@Override

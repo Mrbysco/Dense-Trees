@@ -1,6 +1,5 @@
 package com.mrbysco.densetrees.data.assets;
 
-import com.mrbysco.densetrees.DenseTrees;
 import com.mrbysco.densetrees.registry.DenseRegistry;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
@@ -10,7 +9,7 @@ import net.minecraft.world.level.block.Blocks;
 
 public class DenseModelProvider extends ModelProvider {
 	public DenseModelProvider(PackOutput packOutput) {
-		super(packOutput, DenseTrees.MOD_ID);
+		super(packOutput);
 	}
 
 	@Override

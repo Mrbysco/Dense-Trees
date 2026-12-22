@@ -4,7 +4,7 @@ import com.mrbysco.densetrees.DenseTrees;
 import com.mrbysco.densetrees.block.DenseLogBlock;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -44,12 +44,12 @@ public class DenseRegistry {
 	private static DenseLogBlock denseLog(BlockBehaviour.Properties properties, MapColor color, MapColor color2) {
 		return new DenseLogBlock(properties.mapColor((state) -> {
 			return state.getValue(DenseLogBlock.AXIS) == Direction.Axis.Y ? color : color2;
-		}).instrument(NoteBlockInstrument.BASS).ignitedByLava().strength(4.0F).sound(SoundType.WOOD));
+		}).instrument(NoteBlockInstrument.BASS).ignitedByLava().strength(4.0F).sound(BlockSoundSets.WOOD));
 	}
 
 	private static DenseLogBlock denseNetherStem(BlockBehaviour.Properties properties, MapColor color) {
 		return new DenseLogBlock(properties.mapColor((p_152620_) -> {
 			return color;
-		}).strength(4.0F).sound(SoundType.STEM));
+		}).strength(4.0F).sound(BlockSoundSets.STEM));
 	}
 }

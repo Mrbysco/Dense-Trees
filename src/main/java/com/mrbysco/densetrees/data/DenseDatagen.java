@@ -39,10 +39,10 @@ public class DenseDatagen {
 
 	@SubscribeEvent
 	public static void gatherData(GatherDataEvent.Client event) {
-		event.createProvider(DenseBlockTagProvider::new);
-		event.createProvider(DenseItemTagProvider::new);
+		event.addProvider(DenseBlockTagProvider::new);
+		event.addProvider(DenseItemTagProvider::new);
 
-		event.createProvider(DenseLanguageProvider::new);
-		event.createProvider(DenseModelProvider::new);
+		event.addProvider(DenseLanguageProvider::new);
+		event.addProvider(DenseModelProvider::new);
 	}
 }
