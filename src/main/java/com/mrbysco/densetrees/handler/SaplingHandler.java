@@ -66,9 +66,9 @@ public class SaplingHandler {
 		map.put(TreeFeatures.CRIMSON_FUNGUS_PLANTED.identifier(), () -> DenseTreeFeatures.DENSE_CRIMSON_FUNGUS_PLANTED);
 		map.put(TreeFeatures.WARPED_FUNGUS_PLANTED.identifier(), () -> DenseTreeFeatures.DENSE_WARPED_FUNGUS_PLANTED);
 
-		map.put(TreeFeatures.PALE_OAK.identifier(), () -> DenseTreeFeatures.DENSE_DARK_OAK);
-		map.put(TreeFeatures.PALE_OAK_BONEMEAL.identifier(), () -> DenseTreeFeatures.DENSE_DARK_OAK);
-		map.put(TreeFeatures.PALE_OAK_CREAKING.identifier(), () -> DenseTreeFeatures.DENSE_DARK_OAK);
+		map.put(TreeFeatures.PALE_OAK.identifier(), () -> DenseTreeFeatures.DENSE_PALE_OAK);
+		map.put(TreeFeatures.PALE_OAK_BONEMEAL.identifier(), () -> DenseTreeFeatures.DENSE_PALE_OAK_BONEMEAL);
+		map.put(TreeFeatures.PALE_OAK_CREAKING.identifier(), () -> DenseTreeFeatures.DENSE_PALE_OAK_CREAKING);
 		return map;
 	}
 }
